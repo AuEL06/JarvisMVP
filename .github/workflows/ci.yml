@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Windows checks
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: backend/requirements-dev.lock.txt
+
+      - name: Install Node.js dependencies
+        run: npm ci
+
+      - name: Install locked Python dependencies
+        run: |
+          python -m venv backend\.venv
+          backend\.venv\Scripts\python.exe -m pip install --disable-pip-version-check --require-hashes --no-deps -r backend\requirements-dev.lock.txt
+
+      - name: Build renderer
+        run: npm run build
+
+      - name: Lint source
+        run: npm run lint
+
+      - name: Test renderer
+        run: npm test -- --run
+
+      - name: Test Electron boundaries and startup
+        run: npm run test:electron
+
+      - name: Test backend
+        run: npm run test:backend
+
+      - name: Audit Node.js dependencies
+        run: npm audit --audit-level=high
+
+      - name: Audit Python dependencies
+        run: backend\.venv\Scripts\python.exe -m pip_audit --strict --disable-pip --no-deps -r backend\requirements-dev.lock.txt
+
+      - name: Prepare and verify packaging inputs
+        run: |
+          npm run package:backend
+          npm run verify:package-inputs
