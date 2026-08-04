@@ -1,0 +1,16 @@
+prompt: ./sandbox/prompt.md
+repo: .
+tasks_file: ./sandbox/tasks.json
+test_command: "npm run build && npm run lint && .\\backend\\.venv\\Scripts\\python.exe -m pytest -q"
+sandbox_root: ./sandbox
+iter_strategy: snapshots
+pr_mode: none
+base_branch: main
+task_budget: 6
+patience: 2
+quality_thresholds:
+  max_comment_block: 8
+  max_comment_line_len: 100
+  max_func_loc: 80
+  max_nesting: 4
+  max_file_loc: 1600

@@ -1,0 +1,62 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+build/
+release/
+release_new/
+*.local
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Python environments and generated state
+.venv/
+venv/
+env/
+backend/.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local application data and databases
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+backend/data/
+
+# Repository-local audits, sandboxes, and scratch artifacts
+sandbox/
+scratch/
+work/
+*.tmp
+.tmp-*
+.write-test
+copy-test-ok.txt
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

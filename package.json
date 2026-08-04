@@ -1,0 +1,112 @@
+{
+  "name": "jarvismvp",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A privacy-conscious Windows desktop AI assistant built with Electron, React, and FastAPI.",
+  "author": "AuEL",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AuEL06/JarvisMVP.git"
+  },
+  "homepage": "https://github.com/AuEL06/JarvisMVP#readme",
+  "bugs": {
+    "url": "https://github.com/AuEL06/JarvisMVP/issues"
+  },
+  "keywords": [
+    "desktop-assistant",
+    "electron",
+    "fastapi",
+    "ollama",
+    "react"
+  ],
+  "type": "module",
+  "main": "electron/main.cjs",
+  "engines": {
+    "node": ">=24 <25",
+    "npm": ">=11 <12"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "oxlint",
+    "test": "vitest",
+    "test:electron:unit": "node scripts/test-electron-unit.cjs",
+    "test:electron:smoke": "electron electron/smoke-test.cjs && electron electron/boot-smoke.test.cjs",
+    "test:electron": "npm run test:electron:unit && electron electron/smoke-test.cjs && electron electron/boot-smoke.test.cjs",
+    "test:backend": "backend\\.venv\\Scripts\\python.exe -m pytest backend\\tests -q",
+    "check": "npm run build && npm run lint && npm test -- --run && npm run test:electron && npm run test:backend",
+    "preview": "vite preview",
+    "electron:dev": "npm run build && electron .",
+    "electron:preview": "npm run build && electron .",
+    "package:backend": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/prepare-backend.ps1",
+    "verify:package-inputs": "node scripts/verify-package-inputs.cjs",
+    "dist": "npm run build && npm run package:backend && electron-builder"
+  },
+  "dependencies": {
+    "@base-ui/react": "^1.6.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^1.27.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "recharts": "^3.8.0",
+    "tailwind-merge": "^3.6.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@testing-library/react": "^16.3.2",
+    "@vitejs/plugin-react": "^6.0.3",
+    "autoprefixer": "^10.5.4",
+    "electron": "^41.10.3",
+    "electron-builder": "^26.15.3",
+    "jsdom": "^28.0.0",
+    "oxlint": "^1.71.0",
+    "postcss": "^8.5.24",
+    "tailwindcss": "^3.4.19",
+    "tailwindcss-animate": "^1.0.7",
+    "typescript": "~6.0.2",
+    "vite": "^8.1.1",
+    "vitest": "^4.0.18"
+  },
+  "overrides": {
+    "brace-expansion@1.x": "1.1.18"
+  },
+  "build": {
+    "appId": "com.jarvis.mvp",
+    "productName": "JarvisMVP",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/main.cjs",
+      "electron/orb-position.cjs",
+      "electron/preload.cjs",
+      "electron/system-metrics.ps1",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "build/backend",
+        "to": "backend",
+        "filter": [
+          "app/**/*",
+          ".venv/**/*",
+          "requirements.lock.txt"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  }
+}
